@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Walk Without Sugar | Functional Medicine Centre, Bandar Sunway</title>
+<meta name="description" content="Walk Without Sugar is a one stop centre for health and wellbeing in Bandar Sunway, Malaysia. Root cause functional medicine with Dr Krishnaveni, offering diabetes reversal, cardiac rehabilitation with EECP, medical weight loss and nutrigenomic health screening." />
+<meta name="theme-color" content="#FBF7F0" />
+<meta property="og:title" content="Walk Without Sugar. Our destination is health." />
+<meta property="og:description" content="A one stop centre for health and wellbeing in Bandar Sunway, Malaysia." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+
+<!-- When the domain is connected, uncomment and set these:
+<link rel="canonical" href="https://walkwithoutsugar.com/" />
+<meta property="og:url" content="https://walkwithoutsugar.com/" />
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      paper:{ DEFAULT:'#FBF7F0', 2:'#F5EFE4', 3:'#EFE6D6' },
+      sand:{ DEFAULT:'#E7DAC2', soft:'#F0E7D6' },
+      ink:{ DEFAULT:'#123B44', soft:'#3E6B73', mute:'#7B9298' },
+      teal:{ DEFAULT:'#16798B', lt:'#2FA9B5', pale:'#D8ECEF', deep:'#0F4B57' },
+      mint:{ DEFAULT:'#14B48F', lt:'#35D2B0', pale:'#DCF4EC' },
+      leaf:{ DEFAULT:'#8CC63F', pale:'#EBF4DA' },
+      berry:{ DEFAULT:'#C9503F', pale:'#F7E3DF' }
+    },
+    fontFamily:{ display:['Fraunces','Georgia','serif'], sans:['"DM Sans"','system-ui','sans-serif'] },
+    borderRadius:{ card:'22px', xl2:'32px' },
+    boxShadow:{ soft:'0 18px 44px -22px rgba(18,59,68,.20)', lift:'0 30px 70px -30px rgba(18,59,68,.28)' }
+  }}}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+  :root{
+    --paper:#FBF7F0; --paper2:#F5EFE4; --paper3:#EFE6D6; --sand:#E7DAC2;
+    --ink:#123B44; --ink-soft:#3E6B73; --ink-mute:#7B9298;
+    --teal:#16798B; --teal-lt:#2FA9B5; --teal-deep:#0F4B57;
+    --mint:#14B48F; --mint-lt:#35D2B0; --leaf:#8CC63F; --berry:#C9503F;
+    --gut: clamp(1.25rem, 5vw, 4.5rem);
+  }
+  *{ -webkit-tap-highlight-color:transparent }
+  html{ scroll-behavior:smooth }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto } }
+  body{ background:var(--paper); color:var(--ink); font-family:'DM Sans',system-ui,sans-serif;
+        font-weight:400; overflow-x:hidden; -webkit-font-smoothing:antialiased }
+
+  /* ─────────── Type ─────────── */
+  .display{ font-family:'Fraunces',Georgia,serif; font-variation-settings:'SOFT' 40,'WONK' 1;
+            font-weight:400; line-height:1.04; letter-spacing:-.018em }
+  .h1{ font-size:clamp(2.7rem,7vw,5.6rem) }
+  .h2{ font-size:clamp(2rem,4.2vw,3.4rem) }
+  .h3{ font-size:clamp(1.35rem,2.1vw,1.9rem) }
+  .h4{ font-size:clamp(1.08rem,1.4vw,1.3rem); line-height:1.3 }
+  .lede{ font-size:clamp(1.02rem,1.3vw,1.24rem); line-height:1.7; color:var(--ink-soft); font-weight:300 }
+  .body{ font-size:clamp(.95rem,1.02vw,1.05rem); line-height:1.8; color:var(--ink-soft); font-weight:300 }
+  .label{ font-size:.71rem; letter-spacing:.17em; text-transform:uppercase; font-weight:500; color:var(--teal) }
+  em,.it{ font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:400 }
+  .leafrule{ display:inline-flex; align-items:center; gap:.7rem }
+  .leafrule::before,.leafrule::after{ content:''; width:clamp(18px,4vw,44px); height:1px; background:rgba(18,59,68,.24) }
+  .quote-mark{ font-family:'Fraunces',serif; font-size:3.6rem; line-height:.62; color:var(--mint); opacity:.32 }
+
+  /* ─────────── Preloader ─────────── */
+  #pre{ position:fixed; inset:0; z-index:100; background:var(--paper); display:flex;
+        flex-direction:column; align-items:center; justify-content:center; gap:1.6rem;
+        transition:opacity .8s ease, visibility .8s ease }
+  #pre.done{ opacity:0; visibility:hidden }
+  #preBarWrap{ width:min(220px,50vw); height:2px; background:rgba(18,59,68,.12); border-radius:99px; overflow:hidden }
+  #preBar{ height:100%; width:0%; background:linear-gradient(90deg,var(--teal),var(--mint),var(--leaf)) }
+  #preLogo{ opacity:0; transform:scale(.94); animation:preLogoIn .9s cubic-bezier(.2,.8,.2,1) forwards }
+  @keyframes preLogoIn{ to{ opacity:1; transform:scale(1) } }
+
+  /* ─────────── The 3D stage ─────────── */
+  #stage{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none }
+  #stageFallback{ position:fixed; inset:0; z-index:0; pointer-events:none; display:none;
+    background:radial-gradient(46% 46% at 50% 42%, rgba(20,180,143,.18), rgba(20,180,143,0) 70%),
+               radial-gradient(38% 38% at 68% 66%, rgba(140,198,63,.16), rgba(140,198,63,0) 68%),
+               radial-gradient(34% 34% at 30% 60%, rgba(47,169,181,.14), rgba(47,169,181,0) 70%) }
+  body.no3d #stage{ display:none } body.no3d #stageFallback{ display:block }
+
+  .over{ position:relative; z-index:1 }           /* content that floats over the 3D */
+  .solid{ position:relative; z-index:1; background:var(--paper) }
+  .solid-2{ position:relative; z-index:1; background:var(--paper2) }
+  /* radial cream halo keeps centred type crisp over the scene */
+  .halo{ position:relative }
+  .halo::before{ content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:150%; height:170%; z-index:-1; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(251,247,240,.93) 0%, rgba(251,247,240,.86) 46%, rgba(251,247,240,.55) 72%, rgba(251,247,240,0) 100%) }
+
+  /* ─────────── Cursor trail ─────────── */
+  #curTrail{ position:fixed; inset:0; z-index:44; pointer-events:none; opacity:0; transition:opacity .5s ease }
+  #curTrail.on{ opacity:1 }
+  .trail-dot{ position:fixed; top:0; left:0; border-radius:50%; pointer-events:none; will-change:transform }
+  @media (hover:none),(max-width:900px){ #curTrail{ display:none!important } }
+
+  /* ─────────── Buttons ─────────── */
+  .btn{ display:inline-flex; align-items:center; gap:.6rem; border-radius:999px; font-weight:500; font-size:.92rem;
+        transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background-color .35s, color .35s, border-color .35s }
+  .btn:hover{ transform:translateY(-2px) }
+  .btn-primary{ background:var(--teal); color:#fff; box-shadow:0 12px 28px -12px rgba(22,121,139,.62) }
+  .btn-primary:hover{ background:#0F6373 }
+  .btn-mint{ background:var(--mint); color:#fff; box-shadow:0 12px 28px -12px rgba(20,180,143,.62) }
+  .btn-mint:hover{ background:#0F9C7B }
+  .btn-outline{ border:1.5px solid rgba(18,59,68,.2); color:var(--ink); background:rgba(255,255,255,.7) }
+  .btn-outline:hover{ border-color:var(--teal); color:var(--teal); background:#fff }
+  .btn-primary,.btn-mint{ position:relative; overflow:hidden }
+  .btn-primary::after,.btn-mint::after{ content:''; position:absolute; width:180px; height:180px; border-radius:50%;
+    left:var(--mx,50%); top:var(--my,50%); transform:translate(-50%,-50%) scale(.2); opacity:0; pointer-events:none;
+    background:radial-gradient(circle,rgba(255,255,255,.32),rgba(255,255,255,0) 68%);
+    transition:transform .55s cubic-bezier(.2,.8,.2,1), opacity .55s }
+  .btn-primary:hover::after,.btn-mint:hover::after{ transform:translate(-50%,-50%) scale(1); opacity:1 }
+
+  /* ─────────── CTA arrow badge ─────────── */
+  .btn-cta{ position:relative; padding-right:3.4em !important }
+  .btn-cta .btn-arrow{ position:absolute; right:.3em; top:50%; width:2.05em; height:2.05em;
+    margin-top:-1.025em; border-radius:50%; background:var(--ink); color:#fff;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:background-color .35s ease, transform .35s cubic-bezier(.2,.8,.2,1) }
+  .btn-cta .btn-arrow svg{ width:.95em; height:.95em }
+  .btn-cta:hover .btn-arrow{ background:var(--teal-deep); transform:translateX(2px) }
+
+  /* ─────────── Nav ─────────── */
+  #nav{ position:fixed; inset:0 0 auto; z-index:60; transition:.5s cubic-bezier(.2,.8,.2,1) }
+  #nav.stuck{ background:rgba(251,247,240,.86); backdrop-filter:blur(20px) saturate(150%);
+              -webkit-backdrop-filter:blur(20px) saturate(150%); box-shadow:0 10px 30px -24px rgba(18,59,68,.5) }
+  .nlink{ position:relative; font-size:.84rem; font-weight:500; color:var(--ink); padding-bottom:3px }
+  .nlink::after{ content:''; position:absolute; left:0; bottom:0; height:1.5px; width:0; background:var(--mint);
+                 transition:width .35s cubic-bezier(.2,.8,.2,1) }
+  .nlink:hover::after,.nlink.on::after{ width:100% }
+  .nlink.on{ color:var(--teal) }
+  #drawer{ position:fixed; inset:0; z-index:80; background:var(--paper); transform:translateY(-100%);
+           transition:transform .7s cubic-bezier(.76,0,.24,1); display:flex; flex-direction:column; justify-content:center; padding:var(--gut) }
+  #drawer.open{ transform:translateY(0) }
+  #drawer a.dlink{ font-family:'Fraunces',serif; font-size:clamp(1.8rem,7vw,3.1rem); line-height:1.3; display:block;
+                   opacity:0; transform:translateY(18px); transition:.5s }
+  #drawer.open a.dlink{ opacity:1; transform:none }
+  #drawer a.dlink:hover{ color:var(--teal) }
+
+  /* ─────────── Reveals ─────────── */
+  .up{ opacity:0; transform:translateY(26px) }
+  .pop{ opacity:0; transform:translateY(14px) scale(.55) }
+  .w{ display:inline-block; overflow:hidden; vertical-align:bottom; padding-bottom:.16em; margin-bottom:-.16em }
+  .wi{ display:inline-block; transform:translateY(112%); filter:blur(6px) }
+
+  /* ─────────── Cards ─────────── */
+  .card{ background:#fff; border-radius:22px; box-shadow:0 18px 46px -26px rgba(18,59,68,.22);
+         transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s }
+  .card:hover{ transform:translateY(-5px); box-shadow:0 36px 74px -32px rgba(18,59,68,.32) }
+  .glasscard{ background:rgba(255,255,255,.76); backdrop-filter:blur(16px) saturate(140%);
+              -webkit-backdrop-filter:blur(16px) saturate(140%); border:1px solid rgba(255,255,255,.8);
+              border-radius:22px; box-shadow:0 20px 52px -28px rgba(18,59,68,.26);
+              transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, border-color .45s }
+  .glasscard.live{ border-color:rgba(20,180,143,.5); box-shadow:0 26px 62px -28px rgba(20,180,143,.38) }
+  .pill{ display:inline-flex; align-items:center; gap:.4rem; border-radius:999px; font-size:.71rem; font-weight:500;
+         letter-spacing:.06em; padding:.38rem .8rem }
+  .tilt{ will-change:transform; transform-style:preserve-3d }
+
+  .acc-panel{ max-height:0; overflow:hidden; transition:max-height .6s cubic-bezier(.2,.8,.2,1) }
+  @keyframes arrivePulse{ 0%{ box-shadow:0 0 0 0 rgba(20,180,143,.45) } 100%{ box-shadow:0 0 0 14px rgba(20,180,143,0) } }
+  .arrive-pulse{ animation:arrivePulse .9s ease-out }
+  .acc-btn svg{ transition:transform .4s } .acc-btn.open svg{ transform:rotate(180deg) }
+
+  /* ─────────── Silent window ─────────── */
+  .track{ position:relative; height:clamp(50px,7.5vw,70px); background:var(--sand); border-radius:999px; overflow:hidden }
+  #winFill{ position:absolute; inset:0 100% 0 0; border-radius:999px;
+            background:linear-gradient(90deg,var(--mint),var(--teal-lt) 55%,var(--berry)) }
+
+  /* ─────────── Slider ─────────── */
+  input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:999px; background:var(--sand); outline:none }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:#fff;
+    border:5px solid var(--mint); box-shadow:0 4px 12px rgba(18,59,68,.25); cursor:grab }
+  input[type=range]::-moz-range-thumb{ width:18px; height:18px; border-radius:50%; background:#fff; border:5px solid var(--mint); cursor:grab }
+
+  /* ─────────── Marquee ─────────── */
+  .marq{ display:flex; width:max-content; animation:marq 44s linear infinite }
+  @keyframes marq{ to{ transform:translateX(-50%) } }
+  .marq:hover{ animation-play-state:paused }
+
+  /* ─────────── Carousel ─────────── */
+  .voice{ position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .6s cubic-bezier(.2,.8,.2,1) }
+  .voice.on{ opacity:1; pointer-events:auto; position:relative }
+  .dot{ width:8px; height:8px; border-radius:999px; background:rgba(18,59,68,.2); transition:.35s }
+  .dot.on{ width:28px; background:var(--mint) }
+
+  /* ─────────── Chrome ─────────── */
+  #prog{ position:fixed; top:0; left:0; height:2px; width:0; z-index:70; pointer-events:none;
+         background:linear-gradient(90deg,var(--teal),var(--mint) 55%,var(--leaf)) }
+  .cue{ animation:bob 2.6s ease-in-out infinite }
+  @keyframes bob{ 0%,100%{ transform:translateY(0); opacity:.55 } 50%{ transform:translateY(8px); opacity:1 } }
+  #fab::before{ content:''; position:absolute; inset:0; border-radius:50%; border:1px solid rgba(20,180,143,.65);
+    animation:ring 2.8s cubic-bezier(.2,.8,.2,1) infinite }
+  @keyframes ring{ 0%{ transform:scale(1); opacity:.75 } 100%{ transform:scale(1.9); opacity:0 } }
+  .spin-slow{ animation:spin 34s linear infinite } .spin-rev{ animation:spin 24s linear infinite reverse }
+  @keyframes spin{ to{ transform:rotate(360deg) } }
+
+  a,button{ cursor:pointer }
+  :focus-visible{ outline:2.5px solid var(--mint); outline-offset:3px; border-radius:4px }
+  ::selection{ background:var(--mint); color:#fff }
+  ::-webkit-scrollbar{ width:10px } ::-webkit-scrollbar-track{ background:var(--paper2) }
+  ::-webkit-scrollbar-thumb{ background:#C3D6D2; border-radius:99px } ::-webkit-scrollbar-thumb:hover{ background:var(--mint) }
+
+  @media (prefers-reduced-motion:reduce){
+    .up{ opacity:1!important; transform:none!important }
+    .pop{ opacity:1!important; transform:none!important }
+    .wi{ transform:none!important; filter:none!important }
+    .cue,#fab::before,.marq,.spin-slow,.spin-rev,#preLogo{ animation:none!important }
+    #preLogo{ opacity:1!important; transform:none!important }
+    *{ transition-duration:.01ms!important }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════ PRELOADER ═══════════ -->
+<div id="pre">
+  <img id="preLogo" src="assets/logo-full.png" alt="Walk Without Sugar" style="width:min(260px,60vw)" />
+  <div id="preBarWrap"><div id="preBar"></div></div>
+  <p class="label" style="font-size:.6rem"><span id="preNum">0</span>%</p>
+</div>
+
+<div id="prog" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="stageFallback" aria-hidden="true"></div>
+<div id="curTrail" aria-hidden="true"></div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<header id="nav">
+  <div class="max-w-[1440px] mx-auto px-[var(--gut)] py-4 flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Walk Without Sugar, home">
+      <img src="assets/logo-nav.png" alt="Walk Without Sugar" class="h-12 w-auto shrink-0" />
+      <span class="label hidden sm:block" style="font-size:.55rem">Functional Medicine</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-7" aria-label="Primary">
+      <a href="#philosophy" class="nlink" data-sec="philosophy">Philosophy</a>
+      <a href="#method" class="nlink" data-sec="method">Functional Medicine</a>
+      <a href="#programs" class="nlink" data-sec="programs">Programs</a>
+      <a href="#firstvisit" class="nlink" data-sec="firstvisit">First Visit</a>
+      <a href="#voices" class="nlink" data-sec="voices">Testimonials</a>
+      <a href="#contact" class="nlink" data-sec="contact">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5 shrink-0">
+      <a href="https://wa.me/60163113133" target="_blank" rel="noopener" class="btn btn-primary px-5 py-3">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.53 3.62 1.44 5.13L2 22l5.14-1.34a9.87 9.87 0 0 0 4.9 1.28c5.46 0 9.92-4.45 9.92-9.91C21.96 6.45 17.5 2 12.04 2Zm4.5 11.95c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.24-.63.8-.78.97-.14.16-.29.18-.53.06-1.44-.72-2.38-1.29-3.33-2.92-.25-.44.25-.41.72-1.36.08-.16.04-.3-.04-.42-.08-.12-.56-1.36-.77-1.86-.2-.5-.41-.43-.56-.44h-.48c-.16 0-.42.06-.65.3-.23.24-.86.85-.86 2.06 0 1.22.89 2.4 1.02 2.56.12.16 1.7 2.6 4.14 3.55 2.44.94 2.44.63 2.88.59.44-.04 1.46-.6 1.66-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+        <span class="hidden sm:inline">Book a consult</span>
+      </a>
+      <button id="burger" class="lg:hidden w-11 h-11 rounded-full bg-white shadow-soft flex flex-col items-center justify-center gap-[5px]" aria-label="Open menu" aria-expanded="false">
+        <span class="block w-5 h-[1.5px] bg-ink transition-transform duration-300" data-bar="1"></span>
+        <span class="block w-5 h-[1.5px] bg-ink transition-transform duration-300" data-bar="2"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="drawer" aria-hidden="true">
+  <button id="drawerClose" class="absolute top-6 right-[var(--gut)] label" aria-label="Close menu">Close</button>
+  <p class="label mb-7">Menu</p>
+  <nav aria-label="Mobile">
+    <a href="#philosophy" class="dlink">Philosophy</a>
+    <a href="#method" class="dlink">Functional Medicine</a>
+    <a href="#programs" class="dlink">Programs</a>
+    <a href="#firstvisit" class="dlink">First Visit</a>
+    <a href="#voices" class="dlink">Testimonials</a>
+    <a href="#contact" class="dlink">Contact</a>
+  </nav>
+  <div class="mt-10 pt-7 border-t border-ink/10">
+    <p class="body">Block A, 7-11, Sunway Geo, Bandar Sunway, Selangor</p>
+    <a href="https://wa.me/60163113133" class="btn btn-mint btn-cta px-5 py-3 mt-5">WhatsApp us<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 7-5 7M13 5l5 7-5 7"/></svg></span></a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="over min-h-[100svh] flex items-center justify-center text-center px-[var(--gut)] pt-28 pb-20">
+  <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <video id="heroVideo" class="h-full w-full object-cover" muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(251,247,240,.74) 0%, rgba(251,247,240,.30) 26%, rgba(251,247,240,.38) 66%, rgba(251,247,240,.85) 100%)"></div>
+  </div>
+  <div class="halo max-w-[62rem] mx-auto w-full">
+    <p class="label leafrule up">Functional and Preventive Medicine, Bandar Sunway</p>
+
+    <h1 class="display h1 mt-7 mx-auto max-w-[16ch]" data-split data-par="-4">Our destination is health.</h1>
+
+    <div class="mx-auto mt-4 flex justify-center pop" id="heroBadge">
+      <span class="w-11 h-11 rounded-full bg-mint text-white flex items-center justify-center shadow-soft">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      </span>
+    </div>
+
+    <p class="lede mt-8 mx-auto max-w-[54ch] up">
+      Walk Without Sugar is a one stop centre for health and wellbeing. We look for the system that has failed,
+      not just the symptom that shouted.
+      <span class="text-ink font-normal">Join us to make the health change you have always dreamt of.</span>
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-10 up">
+      <a href="#programs" class="btn btn-mint btn-cta px-7 py-4">Explore our programs<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 7-5 7M13 5l5 7-5 7"/></svg></span></a>
+      <a href="https://wa.me/60163113133" target="_blank" rel="noopener" class="btn btn-outline btn-cta px-7 py-4">Talk to Dr Krish<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 7-5 7M13 5l5 7-5 7"/></svg></span></a>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-12 up">
+      <span class="glasscard px-5 py-3 text-sm"><span class="display text-teal" style="font-size:1.05rem"><span data-count="20">0</span>+ years</span> <span class="body" style="font-size:.82rem">on this journey</span></span>
+      <span class="glasscard px-5 py-3 text-sm"><span class="display text-teal" style="font-size:1.05rem">EECP</span> <span class="body" style="font-size:.82rem">certified practitioner</span></span>
+      <span class="glasscard px-5 py-3 text-sm"><span class="display text-teal" style="font-size:1.05rem">Root cause</span> <span class="body" style="font-size:.82rem">not just symptoms</span></span>
+    </div>
+
+    <a href="#philosophy" class="cue inline-flex flex-col items-center gap-2 mt-14 text-ink-soft" aria-label="Scroll down">
+      <span class="label" style="font-size:.58rem">Scroll</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════ FEATURED MARQUEE ═══════════ -->
+<section class="solid-2 border-y border-ink/10 py-5 overflow-hidden" aria-label="Featured in">
+  <div class="marq display items-center" style="font-size:clamp(1rem,1.9vw,1.6rem)">
+    <div class="flex items-center shrink-0 text-ink-soft">
+      <span class="px-9">The Star Malaysia</span><span class="text-mint">&#10022;</span>
+      <span class="px-9">International EECP Society</span><span class="text-mint">&#10022;</span>
+      <span class="px-9">International Cardiology ECP Society</span><span class="text-mint">&#10022;</span>
+      <span class="px-9">Nutrigenomics</span><span class="text-mint">&#10022;</span>
+      <span class="px-9">Preventive Medicine</span><span class="text-mint">&#10022;</span>
+    </div>
+    <div class="flex items-center shrink-0 text-ink-soft" aria-hidden="true">
+      <span class="px-9">The Star Malaysia</span><span class="text-mint">&#10022;</span>
+      <span class="px-9">International EECP Society</span><span class="text-mint">&#10022;</span>
+      <span class="px-9">International Cardiology ECP Society</span><span class="text-mint">&#10022;</span>
+      <span class="px-9">Nutrigenomics</span><span class="text-mint">&#10022;</span>
+      <span class="px-9">Preventive Medicine</span><span class="text-mint">&#10022;</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PHILOSOPHY ═══════════ -->
+<section id="philosophy" class="solid py-[clamp(4.5rem,12vh,9rem)] px-[var(--gut)]">
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-2 gap-y-14 gap-x-[clamp(2rem,6vw,6rem)] items-center">
+
+    <!-- orbit portrait plate -->
+    <div class="flex justify-center order-2 lg:order-1">
+      <div class="relative w-[min(30rem,86vw)] aspect-square" data-par="12">
+        <div class="absolute inset-0 rounded-full border border-dashed border-teal/25 spin-slow"></div>
+        <div class="absolute inset-[9%] rounded-full border border-mint/30 spin-rev"></div>
+        <div class="absolute inset-[19%] rounded-full" style="background:radial-gradient(circle,rgba(20,180,143,.16),rgba(20,180,143,0) 68%)"></div>
+        <div class="absolute inset-[22%] rounded-full overflow-hidden shadow-lift">
+          <img src="https://static.wixstatic.com/media/5bda76_008b879e07a142d78f9fe5bcf5df7e1c~mv2.jpg/v1/fill/w_760,h_760,al_c,q_88,enc_auto/krish.jpg"
+               alt="Dr Krishnaveni, founder of Walk Without Sugar" class="w-full h-full object-cover" width="760" height="760" loading="lazy" />
+        </div>
+        <span class="absolute top-[6%] left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-leaf shadow-soft"></span>
+        <span class="absolute bottom-[12%] right-[8%] w-2.5 h-2.5 rounded-full bg-mint shadow-soft"></span>
+        <span class="absolute left-[3%] top-1/2 glasscard px-4 py-2 label" style="font-size:.58rem">Dr Krishnaveni</span>
+        <span class="absolute right-[0%] bottom-[2%] glasscard px-4 py-2 label" style="font-size:.58rem">EECP Certified</span>
+      </div>
+    </div>
+
+    <div class="order-1 lg:order-2">
+      <p class="label leafrule up">Our philosophy</p>
+      <h2 class="display h2 mt-6 max-w-[20ch]" data-split>Our destination is health.</h2>
+      <p class="body mt-6 up">Conventional medicine limits us, and as a doctor we need to constantly explore better ways to heal people from the burden of illness and disease. This has been my journey and philosophy of life for the past twenty years. It is my aspiration that you will follow me on this journey to reach new horizons in health.</p>
+      <p class="body mt-4 up">I was plagued with diabetes at the age of 18, and as time went on I became dependent on medications, which eventually led me to insulin injections. I decided to change that course one fine day and never looked back ever since. Today I am free of medications and disease, only because I made the decision to take control of my life.</p>
+      <p class="body mt-4 up">Changing our lifestyle is not an easy task, because it is about changing habits that have been inculcated since childhood. It is not only about giving up certain rituals, it is relearning new methods and techniques, while realising better ways to eat, sleep, move and live.</p>
+
+      <blockquote class="mt-8 pl-6 border-l-2 border-mint up">
+        <p class="display" style="font-size:clamp(1.1rem,1.6vw,1.4rem); line-height:1.5">
+          It is said that it takes somewhere about 21 to 90 days to make a new habit stay and become a lifestyle. Wait no longer. <em class="text-teal">Let&rsquo;s walk together.</em>
+        </p>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- timeline -->
+  <div class="max-w-[1100px] mx-auto mt-[clamp(3rem,8vh,5rem)] relative" id="timeline">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-y-8 relative">
+      <div class="text-center up"><span class="w-11 h-11 mx-auto rounded-full bg-white border border-teal/25 display text-teal flex items-center justify-center relative z-[1]">18</span><p class="body mt-3" style="font-size:.8rem">Diagnosed diabetic</p></div>
+      <div class="text-center up"><span class="w-11 h-11 mx-auto rounded-full bg-white border border-teal/25 display text-teal flex items-center justify-center relative z-[1]">Rx</span><p class="body mt-3" style="font-size:.8rem">Insulin dependent</p></div>
+      <div class="text-center up"><span class="w-11 h-11 mx-auto rounded-full bg-white border border-teal/25 display text-teal flex items-center justify-center relative z-[1]">&#8635;</span><p class="body mt-3" style="font-size:.8rem">Changed course</p></div>
+      <div class="text-center up"><span class="w-11 h-11 mx-auto rounded-full bg-mint text-white display flex items-center justify-center relative z-[1]">13y</span><p class="body mt-3" style="font-size:.8rem">Reversal journey</p></div>
+      <div class="text-center up"><span class="w-11 h-11 mx-auto rounded-full bg-leaf text-white display flex items-center justify-center relative z-[1]">0</span><p class="body mt-3" style="font-size:.8rem">Medications today</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FUNCTIONAL MEDICINE ═══════════ -->
+<section id="method" class="over py-[clamp(4.5rem,12vh,9rem)] px-[var(--gut)]">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="halo text-center max-w-[58rem] mx-auto">
+      <p class="label leafrule up">Functional medicine</p>
+      <h2 class="display h2 mt-6 mx-auto max-w-[24ch]" data-split>One condition, many causes. One cause, many conditions.</h2>
+      <p class="lede mt-7 mx-auto max-w-[62ch] up">Functional medicine determines how and why illness occurs, and restores health by addressing the root causes of disease for each individual. It is an individualised, patient-centred, science-based approach that empowers patients and practitioners to work together. It is a partnership rather than a prescription.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-[clamp(2.5rem,7vh,4.5rem)] max-w-[68rem] mx-auto stag">
+      <div class="rounded-card p-7 bg-white/70 up tilt">
+        <p class="label mb-5" style="color:#7B9298">Symptom-led care</p>
+        <ul class="space-y-3.5">
+          <li class="body flex gap-3"><span class="text-ink-mute">&bull;</span>Treats symptoms as they surface</li>
+          <li class="body flex gap-3"><span class="text-ink-mute">&bull;</span>One protocol, many patients</li>
+          <li class="body flex gap-3"><span class="text-ink-mute">&bull;</span>Begins after disease presents</li>
+          <li class="body flex gap-3"><span class="text-ink-mute">&bull;</span>The body as separate parts</li>
+        </ul>
+      </div>
+      <div class="glasscard p-7 up tilt" style="border-color:rgba(20,180,143,.4)">
+        <p class="label mb-5 text-mint">Our approach</p>
+        <ul class="space-y-3.5">
+          <li class="body flex gap-3 text-ink"><span class="text-mint">&#10003;</span>Identifies the system failure that has occurred</li>
+          <li class="body flex gap-3 text-ink"><span class="text-mint">&#10003;</span>Personalised to your genetics, biochemistry and lifestyle</li>
+          <li class="body flex gap-3 text-ink"><span class="text-mint">&#10003;</span>Preventive, working years ahead of onset</li>
+          <li class="body flex gap-3 text-ink"><span class="text-mint">&#10003;</span>The body as one interconnected whole</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- root and canopy diagram -->
+    <div class="mt-[clamp(2.5rem,7vh,4.5rem)] card max-w-[68rem] mx-auto p-[clamp(1.5rem,4vw,3rem)]">
+      <p class="body text-center max-w-[64ch] mx-auto up">By addressing root cause rather than symptoms, the functional medicine doctor becomes oriented to identifying the system failure that has occurred. One condition may have many different causes and, likewise, one cause may result in many different health conditions.</p>
+      <div class="mt-8">
+        <p class="label text-center up" style="color:#7B9298">Shows up as</p>
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-6 mt-5 pop-group">
+          <div class="pop flex flex-col items-center gap-2.5 w-[5.5rem]">
+            <span class="w-14 h-14 rounded-2xl bg-leaf-pale text-leaf flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2c3 4 7 8.5 7 12.5A7 7 0 0 1 5 14.5C5 10.5 9 6 12 2Z" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="body text-center" style="font-size:.78rem">Diabetes</p>
+          </div>
+          <div class="pop flex flex-col items-center gap-2.5 w-[5.5rem]">
+            <span class="w-14 h-14 rounded-2xl bg-leaf-pale text-leaf flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-4.35-10-9C.5 8.5 2 4 6 4c2.2 0 3.5 1.3 4 2 .5-.7 1.8-2 4-2 4 0 5.5 4.5 4 8-3 4.65-10 9-10 9Z" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="body text-center" style="font-size:.78rem">Heart disease</p>
+          </div>
+          <div class="pop flex flex-col items-center gap-2.5 w-[5.5rem]">
+            <span class="w-14 h-14 rounded-2xl bg-leaf-pale text-leaf flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13l3-3.5M12 4v2M5 8l1.4 1.4M19 8l-1.4 1.4"/></svg>
+            </span>
+            <p class="body text-center" style="font-size:.78rem">Weight gain</p>
+          </div>
+        </div>
+
+        <p class="label text-center up mt-9" style="color:#3E6B73">Root causes</p>
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-6 mt-5 pop-group">
+          <div class="pop flex flex-col items-center gap-2.5 w-[5.5rem]">
+            <span class="w-14 h-14 rounded-2xl bg-teal-pale text-teal flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3c4 3 4 6 0 9s-4 6 0 9"/><path d="M16 3c-4 3-4 6 0 9s4 6 0 9"/><path d="M8.8 7h6.4M8.5 12h7M8.8 17h6.4"/></svg>
+            </span>
+            <p class="body text-center" style="font-size:.78rem">Genetics</p>
+          </div>
+          <div class="pop flex flex-col items-center gap-2.5 w-[5.5rem]">
+            <span class="w-14 h-14 rounded-2xl bg-teal-pale text-teal flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.5 16A2 2 0 0 0 7.3 19h9.4a2 2 0 0 0 1.8-3L14 8.5V3" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="body text-center" style="font-size:.78rem">Biochemistry</p>
+          </div>
+          <div class="pop flex flex-col items-center gap-2.5 w-[5.5rem]">
+            <span class="w-14 h-14 rounded-2xl bg-teal-pale text-teal flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+            </span>
+            <p class="body text-center" style="font-size:.78rem">Lifestyle</p>
+          </div>
+          <div class="pop flex flex-col items-center gap-2.5 w-[5.5rem]">
+            <span class="w-14 h-14 rounded-2xl bg-teal-pale text-teal flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg>
+            </span>
+            <p class="body text-center" style="font-size:.78rem">Environment</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- silent window -->
+    <div class="mt-[clamp(2.5rem,7vh,4.5rem)] max-w-[68rem] mx-auto" id="winWrap">
+      <div class="text-center">
+        <p class="label up">The silent window</p>
+        <h3 class="display h3 mt-3 mx-auto max-w-[28ch] up">Chronic disease is metabolic. It builds for years before it speaks.</h3>
+        <p class="body mt-4 mx-auto max-w-[62ch] up">Most chronic conditions, including heart disease, hypertension, diabetes and even many cancers, are metabolic in nature. A window period of four to ten years exists before a chronic condition manifests itself. <span class="text-ink">That window is exactly where we work.</span></p>
+      </div>
+      <div class="mt-8">
+        <div class="track"><div id="winFill"></div>
+          <div class="absolute inset-0 flex items-center justify-between px-5 sm:px-7">
+            <span class="label" style="color:#0F5A66">Metabolic drift begins</span>
+            <span class="label hidden sm:block" style="color:#8A3A2C">Disease manifests</span>
+          </div>
+        </div>
+        <div class="flex justify-between mt-3">
+          <span class="body" style="font-size:.76rem">Year 0</span>
+          <span class="body text-mint" style="font-size:.76rem">Year 4, our intervention window</span>
+          <span class="body" style="font-size:.76rem">Year 10</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROGRAMS ═══════════ -->
+<section id="programs" class="over py-[clamp(4.5rem,12vh,9rem)] px-[var(--gut)]">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="halo text-center max-w-[50rem] mx-auto mb-[clamp(2.5rem,7vh,4rem)]">
+      <p class="label leafrule up">Our programs</p>
+      <h2 class="display h2 mt-6 mx-auto max-w-[18ch]" data-split>Four paths back to good health.</h2>
+      <p class="body mt-5 mx-auto max-w-[48ch] up">Every program begins with a conversation and ends with a way of living you can keep.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 max-w-[76rem] mx-auto stag">
+
+      <!-- 01 -->
+      <article class="glasscard p-8 up tilt flex flex-col" data-branch="0">
+        <div class="flex items-start justify-between gap-4">
+          <span class="w-14 h-14 rounded-2xl bg-mint-pale text-mint flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5.5 16A2 2 0 0 0 7.3 19h9.4a2 2 0 0 0 1.8-3L14 8.5V3" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="pill bg-white/80 text-teal">8 to 10 weeks</span>
+        </div>
+        <h3 class="display h3 mt-5">Functioning For Life</h3>
+        <p class="body mt-3">Are you looking for a sneak preview into your current health? A functional medicine consultation will reveal all you want to know, and much more. Find out the matrix of holistic health.</p>
+        <button class="acc-btn flex items-center gap-2 mt-5 text-teal font-medium" style="font-size:.88rem" aria-expanded="false">
+          More about this program
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="acc-panel">
+          <div class="pt-5 space-y-3.5">
+            <p class="body">This 8 to 10 week program provides the laboratory testing tools, genetic testing, detailed health information, dietary and lifestyle guidance needed to achieve optimal wellness, whichever part of the health spectrum you come from.</p>
+            <p class="body">Programs start with a detailed medical, lifestyle and family history, closely followed by physical examinations and laboratory testing personalised to your needs.</p>
+            <p class="body">Most chronic diseases are metabolic in nature. A window period of 4 to 10 years is present for a chronic disease to manifest itself. Irrespective of your familial genetics, this program will empower you to do the best you can in disease prevention.</p>
+            <p class="body">We also study <span class="text-ink">nutrigenomics</span>, a metabolic genetic test for those who want to dive deeper into their health possibilities and limitations. It is the study of how food choices influence genetic expression, and how certain genetic expression affects the way we metabolise foods.</p>
+            <p class="display text-teal" style="font-size:1.05rem"><em>&ldquo;Do something for yourself that your future self will thank you for.&rdquo;</em></p>
+          </div>
+        </div>
+        <a href="https://wa.me/60163113133" target="_blank" rel="noopener" class="btn btn-outline btn-cta px-5 py-3 mt-auto pt-3 self-start" style="margin-top:1.75rem">Make an appointment<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 7-5 7M13 5l5 7-5 7"/></svg></span></a>
+      </article>
+
+      <!-- 02 -->
+      <article class="glasscard p-8 up tilt flex flex-col" data-branch="1">
+        <div class="flex items-start justify-between gap-4">
+          <span class="w-14 h-14 rounded-2xl bg-berry-pale text-berry flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-4.35-10-9C.5 8.5 2 4 6 4c2.2 0 3.5 1.3 4 2 .5-.7 1.8-2 4-2 4 0 5.5 4.5 4 8-3 4.65-10 9-10 9Z" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="pill bg-white/80 text-teal">4 to 8 weeks</span>
+        </div>
+        <h3 class="display h3 mt-5">Power Your Heart</h3>
+        <p class="body mt-3">Heart disease tends to creep up on us and present itself when we least expect it. Find out how healthy your heart is, and what you can do about it.</p>
+        <button class="acc-btn flex items-center gap-2 mt-5 text-teal font-medium" style="font-size:.88rem" aria-expanded="false">
+          More about this program
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="acc-panel">
+          <div class="pt-5 space-y-3.5">
+            <p class="display" style="font-size:1.05rem; line-height:1.45"><em>&ldquo;Living with heart disease will never be the same again after strengthening your heart with every beat.&rdquo;</em></p>
+            <p class="body">Dr Krishnaveni is professionally trained and certified to treat and manage patients under the patronage of Dr Ramasamy, Cardiologist, and the International EECP and International Cardiology EECP/ECP Societies.</p>
+            <p class="body">This 4 to 8 week program is an FDA-approved cardiac rehabilitative treatment for individuals with pre-existing ischemic heart conditions, before or after invasive and surgical procedures such as angioplasty and coronary artery bypass graft. It has been widely studied in the United States, China and India.</p>
+            <p class="body">The program includes a thorough assessment of the heart, covering fresh blood tests, radiology report review and dietary and lifestyle habits, plus EECP (enhanced external counterpulsation) therapy to improve perfusion and energy to the heart. Your heart is a muscle: the more you work it, the stronger it gets, pushing out a greater volume of blood with every beat.</p>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white/70 rounded-xl p-3 text-center"><p class="display h4 text-teal"><span data-count="80">0</span>%</p><p class="body mt-1" style="font-size:.7rem">Clinical response</p></div>
+              <div class="bg-white/70 rounded-xl p-3 text-center"><p class="display h4 text-teal"><span data-count="5">0</span>yr</p><p class="body mt-1" style="font-size:.7rem">Benefit sustained</p></div>
+              <div class="bg-white/70 rounded-xl p-3 text-center"><p class="display h4 text-teal"><span data-count="3">0</span></p><p class="body mt-1" style="font-size:.7rem">Cuff sets</p></div>
+            </div>
+            <p class="body" style="font-size:.78rem">Evidence: Manchanda A, Soran O. J Am Coll Cardiol 2007;50:1523-31. Sharma U, Ramsey HK, Tak T. Clin Med Res 2013;11(4):226-232.</p>
+          </div>
+        </div>
+        <a href="https://wa.me/60163113133" target="_blank" rel="noopener" class="btn btn-outline btn-cta px-5 py-3 self-start" style="margin-top:1.75rem">Make an appointment<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 7-5 7M13 5l5 7-5 7"/></svg></span></a>
+      </article>
+
+      <!-- 03 -->
+      <article class="glasscard p-8 up tilt flex flex-col" data-branch="2">
+        <div class="flex items-start justify-between gap-4">
+          <span class="w-14 h-14 rounded-2xl bg-teal-pale text-teal flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2c3 4 7 8.5 7 12.5A7 7 0 0 1 5 14.5C5 10.5 9 6 12 2Z" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="pill bg-white/80 text-teal">Personalised</span>
+        </div>
+        <h3 class="display h3 mt-5">Stop Diabetes</h3>
+        <p class="body mt-3">Diabetes is a one disease army. Do not let it fester and take over your health. Find out how you can take control and prevent it, and if you already have diabetes, learn how to reverse yourself to good health.</p>
+        <button class="acc-btn flex items-center gap-2 mt-5 text-teal font-medium" style="font-size:.88rem" aria-expanded="false">
+          More about this program
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="acc-panel">
+          <div class="pt-5 space-y-3.5">
+            <p class="body">A holistic program that changes your life forever, and unravels the truth behind this disease. It is rooted in science and follows the principles of medical physiology.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="pill bg-white/80 text-ink">Pre-diabetic?</span>
+              <span class="pill bg-white/80 text-ink">Newly diagnosed?</span>
+              <span class="pill bg-white/80 text-ink">Diabetic without complications?</span>
+            </div>
+            <p class="body">The time has come to take charge of your health, making life sustainable. You are in the driver&rsquo;s seat, and we are here to guide and assist you on your journey to a life without diabetes. Let us hold your hand until you reach your destination.</p>
+            <p class="body">Type 2 diabetes is the name given to a condition of poor sugar and carbohydrate metabolism when it becomes persistent. This condition is caused by poor or non-response to insulin, caused by a condition called <span class="text-ink">insulin resistance</span>. Unlock that door before it is too late.</p>
+            <p class="display text-mint" style="font-size:1.05rem"><em>&ldquo;One day I would like to say that I used to have diabetes.&rdquo;</em></p>
+          </div>
+        </div>
+        <a href="https://wa.me/60163113133" target="_blank" rel="noopener" class="btn btn-outline btn-cta px-5 py-3 self-start" style="margin-top:1.75rem">Make an appointment<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 7-5 7M13 5l5 7-5 7"/></svg></span></a>
+      </article>
+
+      <!-- 04 -->
+      <article class="glasscard p-8 up tilt flex flex-col" data-branch="3">
+        <div class="flex items-start justify-between gap-4">
+          <span class="w-14 h-14 rounded-2xl bg-leaf-pale text-leaf flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v4M5 21h14M7 21l2-8.5L5 9l1.5-4h11L19 9l-4 3.5L17 21" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </span>
+          <span class="pill bg-white/80 text-teal">12 weeks</span>
+        </div>
+        <h3 class="display h3 mt-5">Weight Warriors and Waist Watchers</h3>
+        <p class="body mt-3">Losing weight is not easy, but keeping the weight off is even more difficult. A medical weight loss program without surgery, that you will wish you had known about sooner.</p>
+        <button class="acc-btn flex items-center gap-2 mt-5 text-teal font-medium" style="font-size:.88rem" aria-expanded="false">
+          More about this program
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="acc-panel">
+          <div class="pt-5 space-y-3.5">
+            <p class="body">This is our 12-week medical natural weight loss plan. Our program deals with finding out <em class="text-ink">why</em> weight gain is an issue, and then running medical tests for confirmation before finalising the best weight loss approach, diet and exercise required.</p>
+            <p class="body">Many individuals have a sluggish metabolism with hormonal imbalances that make weight loss almost impossible if it is approached in the traditional manner. Personalised weight loss programs are ideal to manage such cases.</p>
+            <p class="body">In this 12-week program you will learn to adopt a lifestyle and follow an eating style that works for you, and that will help keep your body fit and healthy for a lifetime in the most natural way. A shorter two-week Weight Watchers program is also available.</p>
+            <p class="display text-teal" style="font-size:1.05rem"><em>&ldquo;Losing the bulge is not a physical challenge, it&rsquo;s a mental one, so be the best version of you.&rdquo;</em></p>
+          </div>
+        </div>
+        <a href="https://wa.me/60163113133" target="_blank" rel="noopener" class="btn btn-outline btn-cta px-5 py-3 self-start" style="margin-top:1.75rem">Make an appointment<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 7-5 7M13 5l5 7-5 7"/></svg></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS BAND ═══════════ -->
+<section class="relative z-[1] py-[clamp(3rem,8vh,5rem)] px-[var(--gut)] text-white" style="background:linear-gradient(115deg,#0F4B57,#16798B 45%,#14B48F)">
+  <div class="max-w-[1200px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 text-center stag">
+    <div class="up"><p class="display" style="font-size:clamp(2.4rem,4.6vw,3.8rem)"><span data-count="20">0</span>+</p><p class="mt-2" style="color:rgba(255,255,255,.78); font-size:.86rem; font-weight:300">Years of practice and personal journey</p></div>
+    <div class="up"><p class="display" style="font-size:clamp(2.4rem,4.6vw,3.8rem)"><span data-count="4">0</span></p><p class="mt-2" style="color:rgba(255,255,255,.78); font-size:.86rem; font-weight:300">Signature programs</p></div>
+    <div class="up"><p class="display" style="font-size:clamp(2.4rem,4.6vw,3.8rem)"><span data-count="80">0</span>%</p><p class="mt-2" style="color:rgba(255,255,255,.78); font-size:.86rem; font-weight:300">EECP clinical response rate</p></div>
+    <div class="up"><p class="display" style="font-size:clamp(2.4rem,4.6vw,3.8rem)"><span data-count="90">0</span></p><p class="mt-2" style="color:rgba(255,255,255,.78); font-size:.86rem; font-weight:300">Days for a habit to become a lifestyle</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ HABIT SLIDER ═══════════ -->
+<section class="over py-[clamp(3.5rem,9vh,6rem)] px-[var(--gut)]">
+  <div class="glasscard max-w-[68rem] mx-auto p-[clamp(1.5rem,4vw,3rem)] grid lg:grid-cols-2 gap-y-8 gap-x-12 items-center">
+    <div>
+      <p class="label up">Try it, drag the slider</p>
+      <h2 class="display h3 mt-4 max-w-[22ch] up">It takes 21 to 90 days for a habit to become a lifestyle.</h2>
+      <p class="body mt-3 up">Watch the garden respond as you drag.</p>
+    </div>
+    <div>
+      <div class="flex items-end justify-between gap-6 mb-6">
+        <p class="display leading-none" style="font-size:clamp(3rem,7vw,5rem)"><span id="dayNum" class="text-teal">21</span><span class="text-mint">d</span></p>
+        <p id="dayLabel" class="body text-right max-w-[22ch]">The habit begins to form.</p>
+      </div>
+      <input id="daySlider" type="range" min="21" max="90" value="21" aria-label="Days needed to build a habit" />
+      <div class="flex justify-between mt-3">
+        <span class="body" style="font-size:.74rem">Day 21</span>
+        <span class="body hidden sm:block" style="font-size:.74rem">Day 45</span>
+        <span class="body hidden sm:block" style="font-size:.74rem">Day 66</span>
+        <span class="body" style="font-size:.74rem">Day 90</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FIRST VISIT ═══════════ -->
+<section id="firstvisit" class="solid py-[clamp(4.5rem,12vh,9rem)] px-[var(--gut)]">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="text-center max-w-[46rem] mx-auto mb-[clamp(2.5rem,7vh,4rem)]">
+      <p class="label leafrule up">Your first visit</p>
+      <h2 class="display h2 mt-6 mx-auto max-w-[22ch]" data-split>What actually happens when you walk in.</h2>
+      <p class="lede mt-5 up">No mystery, no rush. Here is how the first part of the journey usually unfolds.</p>
+    </div>
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-[76rem] mx-auto stag">
+      <li class="up"><div class="h-full bg-paper-2 rounded-card p-7 tilt">
+        <span class="w-11 h-11 rounded-full bg-mint text-white display flex items-center justify-center" style="font-size:1.1rem">1</span>
+        <h3 class="display h4 mt-5">We listen, properly</h3>
+        <p class="body mt-2.5">A detailed medical, lifestyle and family history. Where you have been, what you eat, how you sleep, what worries you.</p>
+      </div></li>
+      <li class="up"><div class="h-full bg-paper-2 rounded-card p-7 tilt">
+        <span class="w-11 h-11 rounded-full bg-teal text-white display flex items-center justify-center" style="font-size:1.1rem">2</span>
+        <h3 class="display h4 mt-5">We examine and test</h3>
+        <p class="body mt-2.5">Physical examination followed by laboratory testing chosen for you, not a fixed panel. Genetic testing where it helps.</p>
+      </div></li>
+      <li class="up"><div class="h-full bg-paper-2 rounded-card p-7 tilt">
+        <span class="w-11 h-11 rounded-full bg-leaf text-white display flex items-center justify-center" style="font-size:1.1rem">3</span>
+        <h3 class="display h4 mt-5">We map the cause</h3>
+        <p class="body mt-2.5">Your results are read against your life, not a population average, to find the system that has actually failed.</p>
+      </div></li>
+      <li class="up"><div class="h-full bg-paper-2 rounded-card p-7 tilt">
+        <span class="w-11 h-11 rounded-full bg-berry text-white display flex items-center justify-center" style="font-size:1.1rem">4</span>
+        <h3 class="display h4 mt-5">We walk it with you</h3>
+        <p class="body mt-2.5">A personalised plan for food, movement, sleep and supplementation, with follow-up, until it becomes a way of life.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="voices" class="solid-2 py-[clamp(4.5rem,12vh,9rem)] px-[var(--gut)]">
+  <div class="max-w-[1000px] mx-auto text-center">
+    <p class="label leafrule up">What people say</p>
+    <h2 class="display h2 mt-6 mx-auto max-w-[22ch]" data-split>Real journeys, in their own words.</h2>
+
+    <div class="relative min-h-[clamp(20rem,40vh,25rem)] mt-[clamp(2.5rem,7vh,4rem)]" id="voiceWrap" aria-live="polite">
+      <blockquote class="voice on card p-[clamp(1.75rem,4vw,3rem)] text-left" data-v="0">
+        <p class="quote-mark">&ldquo;</p>
+        <p class="display" style="font-size:clamp(1.15rem,1.9vw,1.6rem); line-height:1.45">She truly embodies the philosophy of the effectiveness of treating the root cause of illnesses rather than just the symptoms.</p>
+        <p class="body mt-5">Her passion, understanding and knowledge of functional medicine has given her the ability to bridge the divide between conventional medical treatment and functional medicine. One of her key strengths is being an excellent EECP practitioner. I personally went through more than 36 EECP sessions with her, and my entire arterial system has benefitted tremendously, not just my heart. I truly appreciate her approach of treating me as a whole, and not a collection of unrelated and disparate problems.</p>
+        <div class="flex items-center gap-4 mt-7 pt-6 border-t border-ink/10">
+          <span class="w-[52px] h-[52px] rounded-full bg-teal-pale text-teal display flex items-center justify-center" style="font-size:1.05rem">CD</span>
+          <div><p class="display h4">Chris De Silva</p><p class="body" style="font-size:.8rem">Petaling Jaya, Malaysia. Patient since 2018</p></div>
+        </div>
+      </blockquote>
+
+      <blockquote class="voice card p-[clamp(1.75rem,4vw,3rem)] text-left" data-v="1">
+        <p class="quote-mark">&ldquo;</p>
+        <p class="display" style="font-size:clamp(1.15rem,1.9vw,1.6rem); line-height:1.45">I believe that it is better to prevent than have to cure.</p>
+        <p class="body mt-5">A good friend recommended Dr Krish to us four years ago, and ever since then she has been our family doctor. With functional medicine, Dr Krish will assess your current condition based on blood tests and your lifestyle, then advise you on approaches you can take to rebalance. I have recommended to everyone in my company that they take her functional health screen, which she tailors to each individual. If we have friends and family visiting Malaysia we will also try and get them to fit in some time to see Dr Krish.</p>
+        <div class="flex items-center gap-4 mt-7 pt-6 border-t border-ink/10">
+          <span class="w-[52px] h-[52px] rounded-full bg-mint-pale text-mint display flex items-center justify-center" style="font-size:1.05rem">HS</span>
+          <div><p class="display h4">Hamil Shah</p><p class="body" style="font-size:.8rem">Ampang, Malaysia</p></div>
+        </div>
+      </blockquote>
+
+      <blockquote class="voice card p-[clamp(1.75rem,4vw,3rem)] text-left" data-v="2">
+        <p class="quote-mark">&ldquo;</p>
+        <p class="display" style="font-size:clamp(1.15rem,1.9vw,1.6rem); line-height:1.45">One of the most passionate and genuine doctors I have come across.</p>
+        <p class="body mt-5">Her knowledge in nutritional medicine is amazing and it improved my rheumatoid arthritis, and she does not give up in finding a solution for her patients. Blessed to have come across her.</p>
+        <div class="flex items-center gap-4 mt-7 pt-6 border-t border-ink/10">
+          <span class="w-[52px] h-[52px] rounded-full bg-leaf-pale text-leaf display flex items-center justify-center" style="font-size:1.05rem">FA</span>
+          <div><p class="display h4">Dr Fatimah Ali</p><p class="body" style="font-size:.8rem">Subang Jaya, Malaysia</p></div>
+        </div>
+      </blockquote>
+    </div>
+
+    <div class="flex items-center justify-center gap-5 mt-8">
+      <button id="vPrev" class="w-11 h-11 rounded-full bg-white shadow-soft hover:text-mint transition-colors flex items-center justify-center" aria-label="Previous testimonial">&larr;</button>
+      <div class="flex items-center gap-2" id="dots">
+        <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <button id="vNext" class="w-11 h-11 rounded-full bg-white shadow-soft hover:text-mint transition-colors flex items-center justify-center" aria-label="Next testimonial">&rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PARTNERS ═══════════ -->
+<section class="over py-[clamp(3.5rem,9vh,6rem)] px-[var(--gut)]">
+  <div class="halo max-w-[60rem] mx-auto text-center">
+    <p class="label leafrule up">Partners</p>
+    <h2 class="display h3 mt-5 mx-auto max-w-[24ch] up">Working alongside like-minded institutions.</h2>
+    <p class="body mt-5 mx-auto max-w-[60ch] up">Partnerships are an essential part of WWS. We have formed liaisons with like-minded service providers, esteemed institutions and academic societies. Our goal is to create the much intended health awareness and guidance to achieve good health.</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-10 stag">
+      <div class="glasscard px-5 py-6 up tilt"><p class="display h4">International EECP Society</p><p class="label mt-2" style="font-size:.55rem">ieecps.org</p></div>
+      <div class="glasscard px-5 py-6 up tilt"><p class="display h4">International Cardiology ECP Society</p><p class="label mt-2" style="font-size:.55rem">ices.net.in</p></div>
+      <div class="glasscard px-5 py-6 up tilt"><p class="display h4">Academic and clinical partners</p><p class="label mt-2" style="font-size:.55rem">Malaysia</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact" class="over py-[clamp(4.5rem,12vh,9rem)] px-[var(--gut)]">
+  <div class="max-w-[1440px] mx-auto">
+    <div class="halo text-center max-w-[44rem] mx-auto mb-[clamp(2.5rem,7vh,4rem)]">
+      <p class="label leafrule up">The centre</p>
+      <h2 class="display h2 mt-6 mx-auto max-w-[16ch]" data-split>Come and visit us.</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-y-10 gap-x-[clamp(2rem,4vw,4rem)] max-w-[76rem] mx-auto items-start">
+
+      <div class="space-y-4 stag">
+        <div class="glasscard p-7 up tilt">
+          <p class="label mb-3">Address</p>
+          <p class="lede" style="font-size:1.05rem">Block A, 7-11, Sunway Geo,<br/>Jalan Lagoon Selatan, Bandar Sunway,<br/>47500 Selangor, Malaysia</p>
+        </div>
+        <div class="glasscard p-7 up tilt">
+          <p class="label mb-4">Opening hours</p>
+          <div class="space-y-2.5">
+            <div class="flex justify-between items-center"><span class="body">Tuesday to Saturday</span><span class="font-medium">10am to 6pm</span></div>
+            <div class="flex justify-between items-center"><span class="body">Sunday</span><span class="font-medium">10am to 2pm</span></div>
+            <div class="flex justify-between items-center"><span class="body">Monday</span><span class="font-medium text-berry">Closed</span></div>
+          </div>
+        </div>
+        <div class="rounded-card p-7 up" style="background:linear-gradient(120deg,#DCF4EC,#EBF4DA)">
+          <p class="label mb-2" style="color:#0F7A63">Quickest way to reach us</p>
+          <p class="display h4">Click WhatsApp for a quick enquiry.</p>
+          <p class="body mt-2">We usually reply the same day.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="space-y-3 stag pop-group">
+          <a id="waCard" href="https://wa.me/60163113133?text=Hi%20Dr%20Krish%2C%20I%20found%20you%20through%20the%20Walk%20Without%20Sugar%20website%20and%20I%27d%20like%20to%20ask%20about%20your%20programmes."
+             target="_blank" rel="noopener" class="group flex items-center gap-4 glasscard p-5 tilt up">
+            <span class="w-12 h-12 rounded-full bg-mint text-white flex items-center justify-center shrink-0 pop">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.53 3.62 1.44 5.13L2 22l5.14-1.34a9.87 9.87 0 0 0 4.9 1.28c5.46 0 9.92-4.45 9.92-9.91C21.96 6.45 17.5 2 12.04 2Zm4.5 11.95c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.24-.63.8-.78.97-.14.16-.29.18-.53.06-1.44-.72-2.38-1.29-3.33-2.92-.25-.44.25-.41.72-1.36.08-.16.04-.3-.04-.42-.08-.12-.56-1.36-.77-1.86-.2-.5-.41-.43-.56-.44h-.48c-.16 0-.42.06-.65.3-.23.24-.86.85-.86 2.06 0 1.22.89 2.4 1.02 2.56.12.16 1.7 2.6 4.14 3.55 2.44.94 2.44.63 2.88.59.44-.04 1.46-.6 1.66-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block display h4">WhatsApp us</span>
+              <span class="block body" style="font-size:.85rem">+60 16 311 3133</span>
+            </span>
+            <span class="ml-auto text-mint opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <!-- REPLACE the email address below with the real clinic inbox -->
+          <a href="mailto:hello@walkwithoutsugar.com?subject=Enquiry%20from%20the%20website&body=Hello%2C%0A%0AMy%20name%20is%3A%0AThe%20programme%20I%27m%20interested%20in%3A%0AWhat%20I%27d%20like%20help%20with%3A%0A%0AThank%20you."
+             class="group flex items-center gap-4 glasscard p-5 tilt up">
+            <span class="w-12 h-12 rounded-full bg-teal text-white flex items-center justify-center shrink-0 pop">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block display h4">Email the centre</span>
+              <span class="block body break-all" style="font-size:.85rem">hello@walkwithoutsugar.com</span>
+            </span>
+            <span class="ml-auto text-teal opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="https://maps.google.com/?q=Sunway+Geo+Jalan+Lagoon+Selatan+Bandar+Sunway+47500+Selangor"
+             target="_blank" rel="noopener" class="group flex items-center gap-4 glasscard p-5 tilt up">
+            <span class="w-12 h-12 rounded-full bg-leaf text-white flex items-center justify-center shrink-0 pop">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block display h4">Find the centre</span>
+              <span class="block body" style="font-size:.85rem">Sunway Geo, Bandar Sunway. Open in Maps</span>
+            </span>
+            <span class="ml-auto text-leaf opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="relative z-[1] text-white" style="background:#0F4B57">
+  <div class="max-w-[1440px] mx-auto px-[var(--gut)] py-[clamp(3rem,8vh,5rem)] grid lg:grid-cols-12 gap-y-12 gap-x-10">
+    <div class="lg:col-span-4">
+      <img src="assets/logo-icon-white.png" alt="Walk Without Sugar" class="h-14 w-auto" />
+      <p class="display mt-6" style="font-size:clamp(1.35rem,2.3vw,1.85rem); line-height:1.25">Our destination is <em style="color:#8CC63F">health</em>.</p>
+      <p class="mt-3" style="color:rgba(255,255,255,.7); font-weight:300">Let&rsquo;s walk together.</p>
+    </div>
+    <div class="lg:col-span-3 lg:col-start-6">
+      <p class="label mb-4" style="color:#8CC63F">Programs</p>
+      <ul class="space-y-2.5" style="color:rgba(255,255,255,.78); font-weight:300">
+        <li><a href="#programs" class="hover:text-white transition-colors">Functioning For Life</a></li>
+        <li><a href="#programs" class="hover:text-white transition-colors">Power Your Heart</a></li>
+        <li><a href="#programs" class="hover:text-white transition-colors">Stop Diabetes</a></li>
+        <li><a href="#programs" class="hover:text-white transition-colors">Weight Warriors and Waist Watchers</a></li>
+      </ul>
+    </div>
+    <div class="lg:col-span-3 lg:col-start-10">
+      <p class="label mb-4" style="color:#8CC63F">The centre</p>
+      <p style="color:rgba(255,255,255,.78); font-weight:300" class="leading-relaxed">Block A, 7-11, Sunway Geo,<br/>Bandar Sunway, 47500 Selangor</p>
+      <p class="mt-4" style="color:rgba(255,255,255,.78); font-weight:300">Tue to Sat, 10am to 6pm<br/>Sun 10am to 2pm. Mon closed</p>
+      <a href="https://wa.me/60163113133" class="btn btn-mint btn-cta px-5 py-3 mt-5">WhatsApp us<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l5 7-5 7M13 5l5 7-5 7"/></svg></span></a>
+    </div>
+  </div>
+  <div class="border-t" style="border-color:rgba(255,255,255,.14)">
+    <div class="max-w-[1440px] mx-auto px-[var(--gut)] py-6 flex flex-wrap gap-y-2 justify-between" style="color:rgba(255,255,255,.6); font-size:.8rem; font-weight:300">
+      <span>&copy; 2026 Walk Without Sugar. Bandar Sunway, Malaysia</span>
+      <button id="toTop" class="hover:text-white transition-colors">Back to top &uarr;</button>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/60163113133" target="_blank" rel="noopener" id="fab"
+   class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-mint text-white flex items-center justify-center opacity-0 translate-y-4 transition-all duration-500"
+   style="box-shadow:0 14px 34px -10px rgba(20,180,143,.7)" aria-label="Chat with us on WhatsApp">
+  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.53 3.62 1.44 5.13L2 22l5.14-1.34a9.87 9.87 0 0 0 4.9 1.28c5.46 0 9.92-4.45 9.92-9.91C21.96 6.45 17.5 2 12.04 2Zm4.5 11.95c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.24-.63.8-.78.97-.14.16-.29.18-.53.06-1.44-.72-2.38-1.29-3.33-2.92-.25-.44.25-.41.72-1.36.08-.16.04-.3-.04-.42-.08-.12-.56-1.36-.77-1.86-.2-.5-.41-.43-.56-.44h-.48c-.16 0-.42.06-.65.3-.23.24-.86.85-.86 2.06 0 1.22.89 2.4 1.02 2.56.12.16 1.7 2.6 4.14 3.55 2.44.94 2.44.63 2.88.59.44-.04 1.46-.6 1.66-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+</a>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   Helpers
+   ══════════════════════════════════════════════════════════════ */
+const RM   = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(e0,e1,x)=>{ const t=clamp((x-e0)/(e1-e0),0,1); return t*t*(3-2*t); };
+
+/* Hero header video: skip autoplay for reduced-motion users (poster frame shows instead) */
+(function(){
+  const v=$('#heroVideo');
+  if(!v) return;
+  if(RM){ v.pause(); } else { v.play().catch(()=>{}); }
+})();
+
+function splitWords(root){
+  const walk=n=>{ [...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){
+      if(!c.textContent.trim()) return;
+      const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(p=>{
+        if(!p) return;
+        if(/^\s+$/.test(p)){ f.appendChild(document.createTextNode(' ')); return; }
+        const o=document.createElement('span'); o.className='w';
+        const i=document.createElement('span'); i.className='wi'; i.textContent=p;
+        o.appendChild(i); f.appendChild(o);
+      });
+      n.replaceChild(f,c);
+    } else if(c.nodeType===1) walk(c);
+  }); };
+  walk(root);
+  return $$('.wi',root);
+}
+
+/* shared pointer, in normalised -0.5 to 0.5 space */
+const P = { x:0, y:0, sx:0, sy:0, vel:0 };
+if(FINE && !RM){
+  addEventListener('mousemove',e=>{
+    const nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5;
+    P.vel = Math.min(1, P.vel + Math.hypot(nx-P.x, ny-P.y)*8);
+    P.x=nx; P.y=ny;
+  },{passive:true});
+}
+
+/* ══════════════════════════════════════════════════════════════
+   THE 3D STAGE
+   A cloud of glass leaves orbiting a seed, on a cream fog.
+   It recomposes as you scroll: cloud, then four rings for the
+   four programs, then a calm shell at the end.
+   ══════════════════════════════════════════════════════════════ */
+const Stage = (function(){
+  const S = { phase:0, ring:0, vitality:0, tVitality:0, active:-1 };
+
+  function ok(){
+    try{ const c=document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl'))); }
+    catch(e){ return false; }
+  }
+  if(!window.THREE || !ok()){ document.body.classList.add('no3d'); return S; }
+
+  const canvas = $('#stage');
+  const mobile = innerWidth < 900;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:!mobile });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.6 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  const scene = new THREE.Scene();
+  /* fog against the page colour is what gives depth on a light background */
+  scene.fog = new THREE.Fog(0xFBF7F0, 16, 40);
+  const camera = new THREE.PerspectiveCamera(42, 1, .1, 90);
+  camera.position.set(0,0,20);
+  const world = new THREE.Group();
+  scene.add(world);
+
+  /* environment map painted on a canvas, no external asset needed */
+  function buildEnv(){
+    try{
+      const c=document.createElement('canvas'); c.width=512; c.height=256;
+      const x=c.getContext('2d');
+      const sky=x.createLinearGradient(0,0,0,256);
+      sky.addColorStop(0,'#FFFFFF'); sky.addColorStop(.36,'#F5EFE4');
+      sky.addColorStop(.56,'#D8ECEF'); sky.addColorStop(.8,'#A9CFC6'); sky.addColorStop(1,'#E7DAC2');
+      x.fillStyle=sky; x.fillRect(0,0,512,256);
+      const sun=x.createRadialGradient(370,50,0,370,50,130);
+      sun.addColorStop(0,'rgba(255,253,244,1)'); sun.addColorStop(1,'rgba(255,253,244,0)');
+      x.fillStyle=sun; x.fillRect(0,0,512,256);
+      const cool=x.createRadialGradient(110,150,0,110,150,160);
+      cool.addColorStop(0,'rgba(53,210,176,.55)'); cool.addColorStop(1,'rgba(53,210,176,0)');
+      x.fillStyle=cool; x.fillRect(0,0,512,256);
+      const tex=new THREE.CanvasTexture(c);
+      tex.mapping=THREE.EquirectangularReflectionMapping;
+      const pm=new THREE.PMREMGenerator(renderer);
+      pm.compileEquirectangularShader();
+      const env=pm.fromEquirectangular(tex).texture;
+      pm.dispose(); tex.dispose();
+      return env;
+    }catch(err){ return null; }
+  }
+  const env = buildEnv();
+
+  scene.add(new THREE.HemisphereLight(0xFFFDF7, 0xE7DAC2, .6));
+  const key=new THREE.DirectionalLight(0xFFF6E2,.9); key.position.set(5,8,7); scene.add(key);
+  const fill=new THREE.DirectionalLight(0x9BE0CF,.36); fill.position.set(-7,1,-5); scene.add(fill);
+
+  /* ── glass leaf, extruded so its edges catch light ── */
+  function leafGeo(){
+    const s=new THREE.Shape();
+    s.moveTo(0,-.55);
+    s.bezierCurveTo(.34,-.2,.44,.28,0,.62);
+    s.bezierCurveTo(-.44,.28,-.34,-.2,0,-.55);
+    const g=new THREE.ExtrudeGeometry(s,{ depth:.055, bevelEnabled:true, bevelSize:.028,
+      bevelThickness:.026, bevelSegments:2, curveSegments:mobile?8:14 });
+    g.center();
+    return g;
+  }
+
+  const LEAF_N = mobile ? 16 : 34;
+  const leafMat = new THREE.MeshPhysicalMaterial({
+    color:0xffffff, roughness:.16, metalness:0, clearcoat:1, clearcoatRoughness:.14,
+    transparent:true, opacity:.9, envMap:env, envMapIntensity:1.35, side:THREE.DoubleSide,
+    emissive:0x0E7A63, emissiveIntensity:.04
+  });
+  const leaves = new THREE.InstancedMesh(leafGeo(), leafMat, LEAF_N);
+  leaves.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  leaves.frustumCulled=false;
+  world.add(leaves);
+
+  /* ── seed at the centre: glass shell around a mint core ── */
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(1.55, 40, 28),
+    new THREE.MeshPhysicalMaterial({ color:0xE9FBF4, roughness:.05, metalness:0, clearcoat:1,
+      clearcoatRoughness:.05, transparent:true, opacity:.42, envMap:env, envMapIntensity:1.8, side:THREE.DoubleSide }));
+  const core = new THREE.Mesh(new THREE.SphereGeometry(.82, 32, 22),
+    new THREE.MeshPhysicalMaterial({ color:0x14B48F, roughness:.22, metalness:0, clearcoat:1,
+      envMap:env, envMapIntensity:1.1, emissive:0x0B6E58, emissiveIntensity:.28 }));
+  const seed = new THREE.Group(); seed.add(shell, core); world.add(seed);
+
+  /* ── orbit ring of small spheres, echoing the philosophy plate ── */
+  const ringGroup = new THREE.Group();
+  const beadGeo = new THREE.SphereGeometry(.12, 14, 10);
+  const beadMat = new THREE.MeshPhysicalMaterial({ color:0x8CC63F, roughness:.2, metalness:0,
+    clearcoat:1, envMap:env, envMapIntensity:1.2 });
+  const BEADS = mobile ? 18 : 34;
+  const beads = new THREE.InstancedMesh(beadGeo, beadMat, BEADS);
+  beads.frustumCulled=false;
+  ringGroup.add(beads); ringGroup.rotation.x = .62; world.add(ringGroup);
+
+  /* ── pollen for depth ── */
+  const sprite=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64;
+    const g=c.getContext('2d').createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.4,'rgba(255,255,255,.5)'); g.addColorStop(1,'rgba(255,255,255,0)');
+    const x=c.getContext('2d'); x.fillStyle=g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+  const POLLEN = mobile ? 90 : 260;
+  const pPos = new Float32Array(POLLEN*3), pCol = new Float32Array(POLLEN*3);
+  const cM=new THREE.Color(0x14B48F), cL=new THREE.Color(0x8CC63F), cT=new THREE.Color(0x2FA9B5);
+  for(let i=0;i<POLLEN;i++){
+    pPos[i*3]=(Math.random()-.5)*46; pPos[i*3+1]=(Math.random()-.5)*30; pPos[i*3+2]=(Math.random()-.5)*26-4;
+    const c=(Math.random()<.5?cM:(Math.random()<.5?cL:cT)).clone().lerp(new THREE.Color(0xFFFFFF), Math.random()*.4);
+    pCol[i*3]=c.r; pCol[i*3+1]=c.g; pCol[i*3+2]=c.b;
+  }
+  const pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+  pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+  const pollen=new THREE.Points(pGeo,new THREE.PointsMaterial({ size:.20, map:sprite, vertexColors:true,
+    transparent:true, opacity:.5, depthWrite:false, sizeAttenuation:true }));
+  scene.add(pollen);
+
+  /* ── three layouts each leaf can occupy ── */
+  const L=[];
+  for(let i=0;i<LEAF_N;i++){
+    /* cloud: a loose shell around the seed */
+    const a=Math.random()*Math.PI*2, u=Math.random()*2-1, r=4.6+Math.random()*2.6;
+    const s=Math.sqrt(1-u*u);
+    const cloud=new THREE.Vector3(r*s*Math.cos(a), r*u*.8, r*s*Math.sin(a));
+    /* rings: four stacked orbits, one per program */
+    const ringIdx=i%4, per=Math.ceil(LEAF_N/4), k=Math.floor(i/4);
+    const ra=(k/per)*Math.PI*2 + ringIdx*.5, rr=5.4+ringIdx*.28;
+    const ring=new THREE.Vector3(Math.cos(ra)*rr, (ringIdx-1.5)*1.9, Math.sin(ra)*rr);
+    /* shell: an even fibonacci sphere, the calm end state */
+    const gi=i+1, phi=Math.acos(1-2*gi/(LEAF_N+1)), th=Math.PI*(1+Math.sqrt(5))*gi, R=6.1;
+    const shellP=new THREE.Vector3(R*Math.sin(phi)*Math.cos(th), R*Math.cos(phi)*.85, R*Math.sin(phi)*Math.sin(th));
+    L.push({ cloud, ring, shell:shellP, ringIdx,
+      pos:cloud.clone(), push:new THREE.Vector3(),
+      spin:new THREE.Vector3(Math.random()*Math.PI*2,Math.random()*Math.PI*2,Math.random()*Math.PI*2),
+      rate:.07+Math.random()*.10, phase:Math.random()*Math.PI*2,
+      size:.85+Math.random()*.75,
+      col:(Math.random()<.5?cL:(Math.random()<.55?cM:cT)).clone().lerp(new THREE.Color(0xffffff), Math.random()*.28) });
+  }
+
+  /* ── sizing ── */
+  function resize(){
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+    const s = innerWidth>1280 ? 1 : (innerWidth>900 ? .88 : (innerWidth>640 ? .72 : .58));
+    world.scale.setScalar(s);
+  }
+  addEventListener('resize',resize); resize();
+
+  /* ── loop ── */
+  const M=new THREE.Matrix4(), Q=new THREE.Quaternion(), E=new THREE.Euler(),
+        V3=new THREE.Vector3(), TMP=new THREE.Vector3(), SCL=new THREE.Vector3(), C=new THREE.Color();
+  const clock=new THREE.Clock();
+  let vis=true;
+  document.addEventListener('visibilitychange',()=>{ vis=!document.hidden; });
+
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!vis) return;
+    const t=clock.getElapsedTime();
+
+    S.vitality = lerp(S.vitality, S.tVitality, RM?1:.08);
+    P.sx = lerp(P.sx, P.x, .05); P.sy = lerp(P.sy, P.y, .05);
+    P.vel *= .93;
+
+    /* pointer position projected onto the plane the leaves live on */
+    const spanY = Math.tan(42*Math.PI/360)*camera.position.z;
+    const spanX = spanY*camera.aspect;
+    TMP.set(P.x*2*spanX, -P.y*2*spanY, 0).divideScalar(world.scale.x || 1);
+
+    const ringT = S.ring, shellT = S.phase;
+
+    for(let i=0;i<LEAF_N;i++){
+      const l=L[i];
+      /* blend the three layouts */
+      V3.copy(l.cloud).lerp(l.ring, ringT).lerp(l.shell, shellT);
+      /* breathe */
+      V3.y += Math.sin(t*l.rate*2.4 + l.phase)*.15;
+      V3.x += Math.cos(t*l.rate*1.9 + l.phase)*.12;
+
+      /* the cursor pushes leaves aside */
+      if(FINE && !RM){
+        const dx=V3.x-TMP.x, dy=V3.y-TMP.y, d=Math.hypot(dx,dy), R=3.6;
+        if(d<R && d>.0001){
+          const f=(1-d/R)*1.2;
+          l.push.x = lerp(l.push.x, (dx/d)*f, .12);
+          l.push.y = lerp(l.push.y, (dy/d)*f, .12);
+        } else {
+          l.push.x = lerp(l.push.x, 0, .07); l.push.y = lerp(l.push.y, 0, .07);
+        }
+        V3.x += l.push.x; V3.y += l.push.y;
+      }
+      l.pos.copy(V3);
+
+      /* slow tumble, faster when the cursor is moving */
+      const spin = t*l.rate*(1+P.vel*.7);
+      E.set(l.spin.x+spin, l.spin.y+spin*.8, l.spin.z+spin*.55);
+      Q.setFromEuler(E);
+      const lit = (S.active>=0 && l.ringIdx===S.active) ? 1 : 0;
+      const sc = l.size*(1 + S.vitality*.20 + lit*.22);
+      M.compose(l.pos, Q, SCL.set(sc,sc,sc));
+      leaves.setMatrixAt(i,M);
+      C.copy(l.col).lerp(new THREE.Color(0x35D2B0), lit*.6 + S.vitality*.16);
+      leaves.setColorAt(i,C);
+    }
+    leaves.instanceMatrix.needsUpdate=true;
+    if(leaves.instanceColor) leaves.instanceColor.needsUpdate=true;
+    leafMat.emissiveIntensity = .04 + S.vitality*.10;
+
+    /* seed */
+    const beat = 1 + Math.sin(t*.9)*.02 + S.vitality*.06;
+    seed.scale.setScalar(beat*(1-shellT*.25));
+    seed.rotation.y += .0022; seed.rotation.x = P.sy*.3;
+    core.material.emissiveIntensity = .28 + S.vitality*.22;
+
+    /* beads on their orbit */
+    for(let i=0;i<BEADS;i++){
+      const a=(i/BEADS)*Math.PI*2 + t*.16;
+      const rr=3.4 + Math.sin(t*.4+i)*.10 + ringT*.9;
+      M.compose(V3.set(Math.cos(a)*rr, Math.sin(a*2)*.28, Math.sin(a)*rr),
+                Q.set(0,0,0,1), TMP.set(1,1,1));
+      beads.setMatrixAt(i,M);
+    }
+    beads.instanceMatrix.needsUpdate=true;
+    ringGroup.rotation.y += .0013;
+    ringGroup.rotation.z = P.sx*.12;
+
+    /* pollen drifts */
+    pollen.rotation.y += .00042;
+    pollen.position.y = Math.sin(t*.12)*.6;
+
+    /* the world leans towards the cursor: parallax in three dimensions */
+    world.rotation.y = P.sx*.22 + Math.sin(t*.14)*.03;
+    world.rotation.x = P.sy*.14;
+    camera.position.x = lerp(camera.position.x, P.sx*1.2, .04);
+    camera.position.y = lerp(camera.position.y, -P.sy*.85, .04);
+    camera.lookAt(0,0,0);
+
+    renderer.render(scene,camera);
+  }
+  frame();
+  return S;
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   Preloader
+   ══════════════════════════════════════════════════════════════ */
+(function pre(){
+  const el=$('#pre'), bar=$('#preBar'), num=$('#preNum');
+  let n=0;
+  const tick=setInterval(()=>{
+    n=Math.min(100, n + 9 + Math.random()*13);
+    bar.style.width=n+'%'; num.textContent=Math.floor(n);
+    if(n>=100){
+      clearInterval(tick);
+      setTimeout(()=>{ el.classList.add('done'); document.body.dispatchEvent(new Event('wws:in')); }, 260);
+      setTimeout(()=>el.remove(), 1300);
+    }
+  }, RM?30:95);
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   Cursor
+   ══════════════════════════════════════════════════════════════ */
+if(FINE && !RM){
+  const N=11, trail=$('#curTrail');
+  const dots=Array.from({length:N},(_,i)=>{
+    const t=i/(N-1), size=lerp(11,2,t);
+    const el=document.createElement('span');
+    el.className='trail-dot';
+    el.style.width=el.style.height=size+'px';
+    el.style.margin=(-size/2)+'px 0 0 '+(-size/2)+'px';
+    el.style.background=i%2?'var(--mint)':'var(--teal-lt)';
+    el.style.opacity=lerp(.85,0,t);
+    trail.appendChild(el);
+    return {el, x:innerWidth/2, y:innerHeight/2};
+  });
+  let mx=innerWidth/2, my=innerHeight/2, seen=false;
+  addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    if(!seen){ seen=true; dots.forEach(p=>{p.x=mx; p.y=my;}); }
+    trail.classList.add('on');
+  },{passive:true});
+  document.addEventListener('mouseleave',()=>trail.classList.remove('on'));
+  (function loop(){
+    let tx=mx, ty=my;
+    dots.forEach((p,i)=>{
+      const ease=Math.max(.45-i*.025,.16);
+      p.x=lerp(p.x,tx,ease); p.y=lerp(p.y,ty,ease);
+      p.el.style.transform=`translate(${p.x}px,${p.y}px)`;
+      tx=p.x; ty=p.y;
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Chrome
+   ══════════════════════════════════════════════════════════════ */
+(function chrome(){
+  const nav=$('#nav'), drawer=$('#drawer'), burger=$('#burger'), fab=$('#fab'), prog=$('#prog');
+  const bars=$$('[data-bar]');
+  function onScroll(){
+    const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    nav.classList.toggle('stuck', scrollY>40);
+    fab.classList.toggle('opacity-0', scrollY<600);
+    fab.classList.toggle('translate-y-4', scrollY<600);
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  let open=false;
+  const set=v=>{
+    open=v; drawer.classList.toggle('open',v);
+    drawer.setAttribute('aria-hidden',String(!v));
+    burger.setAttribute('aria-expanded',String(v));
+    document.body.style.overflow=v?'hidden':'';
+    bars[0].style.transform=v?'translateY(3.5px) rotate(45deg)':'';
+    bars[1].style.transform=v?'translateY(-3.5px) rotate(-45deg)':'';
+    $$('.dlink',drawer).forEach((l,i)=> l.style.transitionDelay=v?(0.12+i*0.05)+'s':'0s');
+  };
+  burger.addEventListener('click',()=>set(!open));
+  $('#drawerClose').addEventListener('click',()=>set(false));
+  $$('.dlink').forEach(l=>l.addEventListener('click',()=>set(false)));
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&open) set(false); });
+  $('#toTop').addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
+
+  const ids=['philosophy','method','programs','firstvisit','voices','contact'];
+  const links=$$('.nlink'); let raf;
+  addEventListener('scroll',()=>{
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      let cur='';
+      ids.forEach(id=>{ const el=document.getElementById(id); if(!el) return;
+        if(el.getBoundingClientRect().top<=innerHeight*.4) cur=id; });
+      links.forEach(l=>l.classList.toggle('on', l.dataset.sec===cur));
+    });
+  },{passive:true});
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   Scroll drives the 3D composition
+   ══════════════════════════════════════════════════════════════ */
+(function choreograph(){
+  const progEl=$('#programs'), contactEl=$('#contact');
+  let a=0,b=1,c=0,d=1;
+  function measure(){
+    if(progEl){ const r=progEl.getBoundingClientRect();
+      a=r.top+scrollY-innerHeight*.7; b=Math.max(1, progEl.offsetHeight*.6); }
+    if(contactEl){ const r=contactEl.getBoundingClientRect();
+      c=r.top+scrollY-innerHeight*.8; d=Math.max(1, contactEl.offsetHeight*.7); }
+  }
+  measure(); addEventListener('resize',measure); addEventListener('load',measure);
+  function update(){
+    Stage.ring  = clamp((scrollY-a)/b, 0, 1);
+    Stage.phase = clamp((scrollY-c)/d, 0, 1);
+  }
+  addEventListener('scroll',update,{passive:true}); update();
+
+  /* whichever program card is nearest the centre lights its ring of leaves */
+  const cards=$$('[data-branch]');
+  if(cards.length){
+    const pick=()=>{
+      let best=-1, bd=Infinity;
+      cards.forEach(k=>{
+        const r=k.getBoundingClientRect();
+        if(r.bottom<0||r.top>innerHeight) return;
+        const dd=Math.abs((r.top+r.height/2)-innerHeight*.5);
+        if(dd<bd){ bd=dd; best=+k.dataset.branch; }
+      });
+      Stage.active=best;
+      cards.forEach(k=>k.classList.toggle('live', +k.dataset.branch===best));
+    };
+    addEventListener('scroll',pick,{passive:true}); pick();
+  }
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   Content choreography
+   ══════════════════════════════════════════════════════════════ */
+gsap.registerPlugin(ScrollTrigger);
+
+if(RM){
+  $$('.up').forEach(e=>{ e.style.opacity=1; e.style.transform='none'; });
+  $$('.pop').forEach(e=>{ e.style.opacity=1; e.style.transform='none'; });
+  $$('[data-split]').forEach(h=>splitWords(h).forEach(w=>{ w.style.transform='none'; w.style.filter='none'; }));
+} else {
+  $$('[data-split]').forEach(h=>{
+    const words=splitWords(h);
+    if(h.closest('section') && h.closest('section')===document.querySelector('main > section')) return;
+    gsap.to(words,{ y:'0%', filter:'blur(0px)', duration:1.15, ease:'expo.out', stagger:.04,
+      scrollTrigger:{ trigger:h, start:'top 90%', once:true }});
+  });
+
+  const staggered=new Set();
+  $$('.stag').forEach(group=>{
+    const kids=$$('.up',group);
+    if(!kids.length) return;
+    kids.forEach(k=>staggered.add(k));
+    gsap.to(kids,{ opacity:1, y:0, duration:.95, ease:'power3.out', stagger:.10,
+      scrollTrigger:{ trigger:group, start:'top 90%', once:true }});
+  });
+  $$('.up').forEach(el=>{
+    if(staggered.has(el) || el.closest('main > section:first-of-type') || el.closest('#timeline')) return;
+    gsap.to(el,{ opacity:1, y:0, duration:.95, ease:'power3.out',
+      scrollTrigger:{ trigger:el, start:'top 94%', once:true }});
+  });
+
+  /* hero enters after the preloader lifts */
+  document.body.addEventListener('wws:in',()=>{
+    const hero=document.querySelector('main > section');
+    const h1=$('[data-split]',hero);
+    if(h1) gsap.to($$('.wi',h1),{ y:'0%', filter:'blur(0px)', duration:1.3, ease:'expo.out', stagger:.055, delay:.1 });
+    gsap.to($$('.up',hero),{ opacity:1, y:0, duration:1, ease:'power3.out', stagger:.08, delay:.3 });
+    const hb=$('#heroBadge');
+    if(hb) gsap.to(hb,{ opacity:1, y:0, scale:1, duration:.7, ease:'back.out(1.8)', delay:.85 });
+  });
+
+  /* scroll parallax, but never on hero layers, those follow the cursor instead */
+  const heroSection = document.querySelector('main > section');
+  $$('[data-par]').forEach(el=>{
+    if(heroSection && heroSection.contains(el)) return;
+    const k=parseFloat(el.dataset.par)||0;
+    gsap.fromTo(el,{ y:-k },{ y:k, ease:'none',
+      scrollTrigger:{ trigger:el, start:'top bottom', end:'bottom top', scrub:.8 }});
+  });
+
+  /* Icon-pop reveals: replaces the old drawn-line animations (root-cause
+     diagram, contact walk-path, philosophy timeline connector) with small
+     icon badges that fade + scale in together, grouped and staggered. */
+  (function iconPops(){
+    $$('.pop-group').forEach(group=>{
+      const kids=$$('.pop',group); if(!kids.length) return;
+      gsap.timeline({ scrollTrigger:{ trigger:group, start:'top 88%', once:true } })
+        .to(kids,{ opacity:1, y:0, scale:1, duration:.6, ease:'back.out(1.7)', stagger:.08 });
+    });
+  })();
+
+  /* Life-story timeline: milestone badges pop in in sequence -- no
+     connecting progress line, just the story landing beat by beat. */
+  (function timelineStory(){
+    const items=$$('#timeline .up'); if(!items.length) return;
+    gsap.set(items,{ opacity:0, y:10, scale:.6 });
+    gsap.timeline({ scrollTrigger:{ trigger:'#timeline', start:'top 78%', once:true } })
+      .to(items,{ opacity:1, y:0, scale:1, duration:.5, ease:'back.out(1.7)', stagger:.15 });
+  })();
+}
+
+$$('[data-count]').forEach(el=>{
+  const t=parseFloat(el.dataset.count);
+  if(RM){ el.textContent=t; return; }
+  ScrollTrigger.create({ trigger:el, start:'top 95%', once:true, onEnter(){
+    const o={v:0};
+    gsap.to(o,{ v:t, duration:1.6, ease:'power2.out', onUpdate(){ el.textContent=Math.round(o.v); }});
+  }});
+});
+
+ScrollTrigger.create({ trigger:'#winWrap', start:'top 85%', once:true,
+  onEnter(){ gsap.fromTo('#winFill',{right:'100%'},{right:'0%',duration:RM?0:2.2,ease:'power2.inOut'}); }});
+
+/* ══════════════════════════════════════════════════════════════
+   Accordions, carousel, slider, tilt, sheen
+   ══════════════════════════════════════════════════════════════ */
+$$('.acc-btn').forEach(btn=>{
+  const panel=btn.nextElementSibling;
+  btn.addEventListener('click',()=>{
+    const isOpen=btn.classList.contains('open');
+    btn.classList.toggle('open',!isOpen);
+    btn.setAttribute('aria-expanded',String(!isOpen));
+    panel.style.maxHeight = isOpen ? '0px' : panel.scrollHeight+'px';
+    btn.firstChild.textContent = isOpen ? 'More about this program' : 'Show less';
+    if(!isOpen) setTimeout(()=>{ panel.style.maxHeight='none'; ScrollTrigger.refresh(); },650);
+    else ScrollTrigger.refresh();
+  });
+});
+
+(function voices(){
+  const slides=$$('.voice'), dots=$$('.dot');
+  if(!slides.length) return;
+  let i=0, timer;
+  const show=k=>{
+    i=(k+slides.length)%slides.length;
+    slides.forEach((s,x)=>s.classList.toggle('on',x===i));
+    dots.forEach((d,x)=>d.classList.toggle('on',x===i));
+  };
+  const restart=()=>{ clearInterval(timer); if(!RM) timer=setInterval(()=>show(i+1), 9000); };
+  $('#vNext').addEventListener('click',()=>{ show(i+1); restart(); });
+  $('#vPrev').addEventListener('click',()=>{ show(i-1); restart(); });
+  dots.forEach((d,x)=>d.addEventListener('click',()=>{ show(x); restart(); }));
+  addEventListener('keydown',e=>{
+    const r=$('#voiceWrap').getBoundingClientRect();
+    if(r.top>innerHeight||r.bottom<0) return;
+    if(e.key==='ArrowRight'){ show(i+1); restart(); }
+    if(e.key==='ArrowLeft'){ show(i-1); restart(); }
+  });
+  show(0); restart();
+})();
+
+(function habit(){
+  const s=$('#daySlider'), n=$('#dayNum'), l=$('#dayLabel');
+  if(!s) return;
+  const copy=d=> d<30 ? 'The habit begins to form. Repetition is doing the work.'
+              : d<50 ? 'Resistance drops. The new routine starts to feel normal.'
+              : d<70 ? 'It is becoming automatic. Less decision, more default.'
+                     : 'Ninety days. This is no longer a habit, it is a lifestyle.';
+  const paint=()=>{
+    const d=+s.value, p=(d-21)/69;
+    n.textContent=d; l.textContent=copy(d);
+    s.style.background=`linear-gradient(90deg,#14B48F ${p*100}%,#E7DAC2 ${p*100}%)`;
+    Stage.tVitality=p;
+  };
+  s.addEventListener('input',paint); paint();
+})();
+
+/* Hero depth: the halo drifts one way, the headline the other, and the 3D
+   scene behind moves furthest. Three layers reading as one parallax field.
+   Only elements GSAP is not already tweening are used, so nothing fights. */
+if(FINE && !RM){
+  const hs = document.querySelector('main > section');
+  const layers = [
+    { el: hs && hs.querySelector('.halo'), k:-7,  ky:-5 },
+    { el: hs && hs.querySelector('h1'),    k: 16, ky: 11 }
+  ].filter(l=>l.el).map(l=>({ ...l, x:0, y:0 }));
+  if(layers.length){
+    (function drift(){
+      for(const l of layers){
+        l.x = lerp(l.x, P.x*l.k,  .055);
+        l.y = lerp(l.y, P.y*l.ky, .055);
+        l.el.style.transform = `translate3d(${l.x.toFixed(2)}px,${l.y.toFixed(2)}px,0)`;
+      }
+      requestAnimationFrame(drift);
+    })();
+  }
+}
+
+if(FINE && !RM){
+  $$('.btn-primary,.btn-mint').forEach(b=>{
+    b.addEventListener('mousemove',e=>{
+      const r=b.getBoundingClientRect();
+      b.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      b.style.setProperty('--my',(e.clientY-r.top)+'px');
+    },{passive:true});
+  });
+  $$('.tilt').forEach(k=>{
+    k.addEventListener('mousemove',e=>{
+      const r=k.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      k.style.transition='transform .18s ease-out';
+      k.style.transform=`perspective(1100px) rotateY(${(x*4).toFixed(2)}deg) rotateX(${(-y*4).toFixed(2)}deg) translateY(-5px)`;
+    },{passive:true});
+    k.addEventListener('mouseleave',()=>{ k.style.transition=''; k.style.transform=''; });
+  });
+}
+
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>ScrollTrigger.refresh());
+addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
